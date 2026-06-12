@@ -1,0 +1,75 @@
+    <aside class="sc-dashboard-sidebar" id="sc-sidebar">
+
+         <a class="sc-dashboard-brand" href="{{wwwroot}}/?redirect=0">
+            {{#tenantlogourl}}
+            <img src="{{{tenantlogourl}}}" alt="{{tenantname}}">
+            {{/tenantlogourl}}
+            {{^tenantlogourl}}
+            {{#logourl}}
+            <img src="{{{logourl}}}" alt="SkillCert Global">
+            {{/logourl}}
+            {{^logourl}}
+            <img src="{{wwwroot}}/theme/skillcert/pix/logo.jpg?v={{themeversion}}" alt="SkillCert Global">
+            {{/logourl}}
+            {{/tenantlogourl}}
+        </a>
+
+        <nav class="sc-dashboard-nav" aria-label="Dashboard navigation">
+            <a class="{{#navdashboardactive}}is-active{{/navdashboardactive}}" href="{{wwwroot}}/my/">
+                <span class="sc-nav-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
+                </span>
+                <span>Dashboard</span>
+            </a>
+            <a class="{{#navcoursesactive}}is-active{{/navcoursesactive}}" href="{{wwwroot}}/my/courses.php">
+                <span class="sc-nav-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                </span>
+                <span>My Courses</span>
+            </a>
+              <a class="{{#navsettingsactive}}is-active{{/navsettingsactive}}" href="{{wwwroot}}/admin/search.php">
+           
+                <span class="sc-nav-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+                </span>
+                <span>Settings</span>
+            </a>
+        </nav>
+
+        {{#coursesectionnav}}
+        <div class="sc-chapter-nav">
+            <div class="sc-chapter-nav-header">
+                <span class="sc-chapter-nav-label">Course Content</span>
+                <a class="sc-chapter-nav-course-link" href="{{courseurl}}" title="{{coursename}}">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+                </a>
+            </div>
+
+            {{#chapters}}
+            <details class="sc-chapter{{#isactive}} sc-chapter--active{{/isactive}}"{{#isopen}} open{{/isopen}}>
+                <summary class="sc-chapter-summary">
+                    <svg class="sc-chapter-caret" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+                    <span class="sc-chapter-title">{{name}}</span>
+                </summary>
+                {{#havetopics}}
+                <div class="sc-chapter-topics">
+                    {{#topics}}
+                    <a class="sc-topic-link{{#isactive}} sc-topic-link--active{{/isactive}}" href="{{url}}">
+                        <svg class="sc-topic-dot" xmlns="http://www.w3.org/2000/svg" width="6" height="6" viewBox="0 0 6 6"><circle cx="3" cy="3" r="3" fill="currentColor"/></svg>
+                        <span class="sc-topic-name">{{name}}</span>
+                    </a>
+                    {{/topics}}
+                </div>
+                {{/havetopics}}
+            </details>
+            {{/chapters}}
+        </div>
+        {{/coursesectionnav}}
+
+        {{#rendersidebarblocks}}
+            <div class="sc-dashboard-blocks">
+                {{{ sidepreblocks }}}
+                {{{ addblockbutton }}}
+            </div>
+        {{/rendersidebarblocks}}
+    </aside>

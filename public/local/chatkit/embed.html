@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>SkillPilot</title>
+
+<style>
+html, body {
+  height: 100%;
+  margin: 0;
+  background: #f6f7fb;
+  font-family: system-ui, Segoe UI, Roboto, Arial;
+}
+#root {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+#header {
+  background: linear-gradient(90deg, #0b84ff, #6f2ff0);
+  color: #fff;
+  padding: 10px 12px;
+  font-weight: 600;
+}
+#mount {
+  flex: 1;
+}
+.error {
+  padding: 16px;
+  color: #900;
+}
+
+#skillcert-fab {
+  position: fixed !important;
+  right: 20px !important;
+  bottom: calc(20px + env(safe-area-inset-bottom, 0px)) !important;
+  z-index: 2147483648 !important;
+  pointer-events: auto !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  background: url('/moodle/local/chatkit/image.jpg') center/cover no-repeat !important;
+  color: transparent !important;
+  font-size: 0 !important;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.18) !important;
+  cursor: pointer !important;
+}
+#skillcert-fab:hover::after {
+  content: "Ask SkillPilot";
+  position: absolute;
+  bottom: 100%;
+  right: 0;
+  padding: 6px 10px;
+  background: rgba(0,0,0,0.8);
+  color: #fff;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+
+</style>
+
+<script>
+(function () {
+  const params = new URLSearchParams(window.location.search);
+  const mode = params.get('mode');
+  const topic = params.get('topic');
+
+  if (mode === 'topic' && topic) {
+    window.SkillCertBootContext = {
+      mode: 'topic',
+      topic: topic.replace(/_/g, ' ')
+    };
+  }
+})();
+</script>
+</head>
+
+<body>
+<div id="root">
+  <div id="header">SkillPilot</div>
+  <div id="mount"></div>
+</div>
+
+<script>
+(async function () {
+
+  const CDN = 'https://cdn.platform.openai.com/deployments/chatkit/chatkit.js';
+  const LOCAL = '/local/chatkit/chatkit.js';
+  const SESSION = '/local/chatkit/session.php';
+  const mount = document.getElementById('mount');
+
+  function showError(msg) {
+    mount.innerHTML = '<div class="error">Chat error: ' + msg + '</div>';
+    console.error(msg);
+  }
+
+  async function loadScript(src) {
+    return new Promise((resolve, reject) => {
+      const s = document.createElement('script');
+      s.src = src;
+      s.async = true;
+      s.onload = resolve;
+      s.onerror = reject;
+      document.head.appendChild(s);
+    });
+  }
+
+  try {
+    try { await loadScript(CDN); }
+    catch { await loadScript(LOCAL); }
+  } catch {
+    showError('Failed to load ChatKit');
+    return;
+  }
+
+  if (!customElements.get('openai-chatkit')) {
+    showError('ChatKit element not available');
+    return;
+  }
+
+  const el = document.createElement('openai-chatkit');
+  mount.appendChild(el);
+
+  el.setOptions({
+    api: {
+      getClientSecret: async () => {
+        const r = await fetch(SESSION, { credentials: 'same-origin' });
+        const j = await r.json();
+        return j.client_secret || j.client_token || j.token;
+      }
+    }
+  });
+
+  try {
+    await new Promise((resolve, reject) => {
+      const timeout = setTimeout(
+        () => reject(new Error('chatkit.ready timeout')),
+        8000
+      );
+
+      el.addEventListener('chatkit.ready', () => {
+        clearTimeout(timeout);
+        resolve();
+      }, { once: true });
+
+      el.addEventListener('chatkit.error', (e) => {
+        clearTimeout(timeout);
+        reject(e?.detail?.error || new Error('chatkit.error'));
+      }, { once: true });
+    });
+  } catch (err) {
+    showError('Initialization failed: ' + err.message);
+    return;
+  }
+
+  if (window.SkillCertBootContext?.mode === 'topic') {
+
+    const topic = window.SkillCertBootContext.topic;
+
+    const starterMessage =
+      `I need step-by-step mentoring on the topic: ${topic}.`;
+
+    setTimeout(async () => {
+      try {
+        await el.setComposerValue(starterMessage);
+        await el.sendUserMessage(starterMessage);
+        console.info('SkillCert auto-start message sent');
+      } catch (e) {
+        console.error('SkillCert auto-start failed', e);
+      }
+    }, 700);
+  }
+
+})();
+</script>
+</body>
+</html>

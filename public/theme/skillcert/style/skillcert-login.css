@@ -1,0 +1,996 @@
+/* ── SkillCert Design Tokens ─────────────────────────────────────────────── */
+:root {
+  --sc-primary:        #1e3a6e;
+  --sc-primary-deep:   #162d55;
+  --sc-primary-mid:    #254a8a;
+  --sc-accent:         #e07b25;
+  --sc-accent-light:   rgba(224,123,37,.15);
+  --sc-accent-ring:    rgba(224,123,37,.30);
+  --sc-white:          #ffffff;
+  --sc-bg:             #f8f9fc;
+  --sc-bg-panel:       linear-gradient(180deg, #f5f7fb 0%, #eef1f8 100%);
+  --sc-gradient-brand: linear-gradient(160deg, oklch(0.28 0.14 260) 0%, oklch(0.38 0.17 258) 60%, oklch(0.44 0.18 258) 100%);
+  --sc-card-bg:        #ffffff;
+  --sc-border:         #e4e8f0;
+  --sc-input-bg:       #f8f9fc;
+  --sc-text:           #1a2540;
+  --sc-muted:          #6b7a99;
+  --sc-shadow-card:    0 20px 50px -20px rgba(22,45,85,.28);
+  --sc-shadow-btn:     0 10px 40px -15px rgba(22,45,85,.22);
+  --sc-radius:         14px;
+  --sc-radius-sm:      10px;
+  --sc-radius-lg:      20px;
+}
+
+/* ── Reset page chrome on login page ONLY ────────────────────────────────── */
+body.pagelayout-login #page-wrapper,
+body.pagelayout-login #page,
+body.pagelayout-login #page-content,
+body.pagelayout-login #region-main-box,
+body.pagelayout-login #region-main {
+  margin: 0 !important;
+  padding: 1rem 0 0 0 !important; /* Added top padding to prevent logo hiding */
+  background: transparent !important;
+  max-width: none !important;
+  width: 100% !important;
+  height: auto !important;
+}
+
+/* ── Page layout ─────────────────────────────────────────────────────────── */
+.sc-page {
+  display: flex;
+  min-height: 100vh;
+  background: var(--sc-bg);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+/* ══ LEFT PANEL — Branding ═══════════════════════════════════════════════════ */
+.sc-brand {
+  position: relative;
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start; /* Changed from center to left-align inner content */
+  padding: 3rem 3.5rem;
+  overflow: hidden;
+  color: #fff;
+  background: var(--sc-gradient-brand);
+  flex-shrink: 0;
+}
+@media (min-width: 1024px) {
+  .sc-brand { display: flex; width: 50%; }
+}
+@media (min-width: 1280px) {
+  .sc-brand { padding: 4rem; }
+}
+
+/* Grid texture overlay */
+.sc-brand__grid {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  opacity: .07;
+  background-image:
+    linear-gradient(currentColor 1px, transparent 1px),
+    linear-gradient(90deg, currentColor 1px, transparent 1px);
+  background-size: 48px 48px;
+  -webkit-mask-image: radial-gradient(ellipse at 50% 40%, black 50%, transparent 80%);
+  mask-image: radial-gradient(ellipse at 50% 40%, black 50%, transparent 80%);
+}
+
+/* Ambient glows */
+.sc-brand__glow {
+  pointer-events: none;
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(64px);
+}
+.sc-brand__glow--left {
+  left: -6rem; top: 33%;
+  width: 18rem; height: 18rem;
+  background: radial-gradient(circle, rgba(224,123,37,.35), transparent 70%);
+}
+.sc-brand__glow--right {
+  right: -6rem; bottom: 2.5rem;
+  width: 20rem; height: 20rem;
+  background: radial-gradient(circle, rgba(224,123,37,.25), transparent 70%);
+}
+
+/* Logo box */
+.sc-brand__logo-wrap {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 32rem;
+  display: flex;
+  justify-content: flex-start;
+}
+.sc-brand__logo-box {
+  display: inline-flex;
+  align-items: center;
+  background: #fff;
+  border-radius: var(--sc-radius);
+  padding: 1rem;
+  box-shadow: 0 10px 40px -15px rgba(0,0,0,.25);
+}
+.sc-brand__logo-img {
+  width: 5rem; height: 5rem;
+  object-fit: contain;
+}
+
+/* Body copy */
+.sc-brand__body {
+  position: relative;
+  z-index: 10;
+  max-width: 32rem;
+  width: 100%;
+  text-align: left;
+}
+.sc-brand__title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -.02em;
+  color: #fff;
+  margin: 0;
+}
+@media (min-width: 1280px) { .sc-brand__title { font-size: 3rem; } }
+.sc-brand__subtitle {
+  font-size: 1.05rem;
+  color: rgba(255,255,255,.85);
+}
+
+/* Feature highlights */
+.sc-highlights {
+  list-style: none;
+  margin: 2rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: .75rem;
+}
+@media (min-width: 640px) { .sc-highlights { grid-template-columns: repeat(3,1fr); } }
+
+.sc-highlight {
+  display: flex;
+  flex-direction: column;
+  gap: .5rem;
+  border: 1px solid rgba(255,255,255,.10);
+  background: rgba(255,255,255,.04);
+  border-radius: var(--sc-radius);
+  padding: 1rem;
+  backdrop-filter: blur(8px);
+}
+.sc-highlight__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem; height: 2.25rem;
+  border-radius: .5rem;
+  background: rgba(224,123,37,.15);
+  color: var(--sc-accent);
+  box-shadow: inset 0 0 0 1px var(--sc-accent-ring);
+  flex-shrink: 0;
+}
+.sc-highlight__title {
+  font-size: .8125rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: #fff;
+  margin: 0;
+}
+.sc-highlight__desc {
+  margin: .2rem 0 0;
+  font-size: .75rem;
+  color: rgba(255,255,255,.68);
+  line-height: 1.4;
+}
+
+/* Copilot card */
+.sc-copilot {
+  position: relative;
+  margin-top: 2rem;
+  border: 1px solid rgba(255,255,255,.15);
+  border-radius: var(--sc-radius-lg);
+  padding: 1.25rem;
+  overflow: hidden;
+  backdrop-filter: blur(12px);
+  background: linear-gradient(135deg, rgba(255,255,255,.08) 0%, rgba(224,123,37,.10) 100%);
+  box-shadow: 0 10px 40px -20px rgba(224,123,37,.35);
+  transition: border-color .3s, transform .3s;
+}
+.sc-copilot:hover {
+  border-color: rgba(224,123,37,.40);
+  transform: translateY(-2px);
+}
+.sc-copilot__glow {
+  pointer-events: none;
+  position: absolute;
+  top: -3rem; right: -3rem;
+  width: 10rem; height: 10rem;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(224,123,37,.40), transparent 70%);
+  filter: blur(32px);
+  opacity: .40;
+}
+.sc-copilot__inner { position: relative; display: flex; align-items: flex-start; gap: .75rem; text-align: left; } /* Changed to left alignment */
+.sc-copilot__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem; height: 3rem;
+  border-radius: .75rem;
+  background: rgba(224,123,37,.20);
+  color: var(--sc-accent);
+  box-shadow: inset 0 0 0 1px var(--sc-accent-ring);
+  flex-shrink: 0;
+  animation: sc-copilot-pulse 2.8s ease-in-out infinite;
+}
+@keyframes sc-copilot-pulse {
+  0%,100% { box-shadow: inset 0 0 0 1px var(--sc-accent-ring), 0 0 0 0 rgba(224,123,37,.45), 0 0 24px 2px rgba(224,123,37,.25); }
+  50%      { box-shadow: inset 0 0 0 1px var(--sc-accent-ring), 0 0 0 6px rgba(224,123,37,0),  0 0 32px 6px rgba(224,123,37,.35); }
+}
+.sc-copilot__content { flex: 1; min-width: 0; width: 100%; text-align: left; } /* Changed to left alignment */
+.sc-copilot__header { display: flex; align-items: center; justify-content: flex-start; gap: .5rem; } /* Changed to left alignment */
+.sc-copilot__name { font-size: .9375rem; font-weight: 600; color: #fff; margin: 0; }
+.sc-copilot__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: .25rem;
+  border-radius: 9999px;
+  background: rgba(224,123,37,.15);
+  padding: .125rem .5rem;
+  font-size: .625rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: var(--sc-accent);
+  box-shadow: inset 0 0 0 1px var(--sc-accent-ring);
+}
+.sc-copilot__desc {
+  margin: .35rem 0 0;
+  font-size: .8125rem;
+  color: rgba(255,255,255,.75);
+  line-height: 1.55;
+  text-align: left; /* Changed to left alignment */
+}
+.sc-copilot__form {
+  margin-top: .75rem;
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  border: 1px solid rgba(255,255,255,.15);
+  border-radius: .5rem;
+  background: rgba(255,255,255,.06);
+  padding: .4rem .75rem;
+  font-size: .8125rem;
+  color: rgba(255,255,255,.55);
+  transition: border-color .2s;
+}
+.sc-copilot:hover .sc-copilot__form { border-color: rgba(224,123,37,.30); }
+.sc-copilot__form > span {
+  display: none;
+}
+.sc-copilot__input {
+  flex: 1;
+  min-width: 0;
+  height: 22px;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #fff;
+  font-size: .8125rem;
+}
+.sc-copilot__input::placeholder {
+  color: rgba(255,255,255,.55);
+}
+.sc-copilot__send {
+  display: flex;
+  width: auto;
+  height: auto;
+  flex: 0 0 30px;
+  align-items: center;
+  justify-content: flex-end;
+  border: 0;
+  background: transparent;
+  color: var(--sc-accent);
+  cursor: pointer;
+  padding: 0;
+}
+.sc-copilot__send svg {
+  display: block;
+}
+
+.sc-brand__tagline {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 32rem;
+  font-size: .8125rem;
+  font-weight: 600;
+  letter-spacing: .04em;
+  color: rgba(255,255,255,.90);
+  margin: 2rem 0 0;
+  text-align: left; /* Changed to left alignment */
+}
+
+.sc-panel-tagline {
+  display: block;
+  margin: 1.25rem 0 0;
+  text-align: center;
+  font-size: .8125rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--sc-primary-deep);
+}
+
+@media (min-width: 1024px) {
+  .sc-panel-tagline {
+    display: none;
+  }
+}
+
+/* ══ RIGHT PANEL — Login form ════════════════════════════════════════════════ */
+.sc-form-panel {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  overflow: hidden;
+  background: var(--sc-bg-panel);
+}
+@media (min-width: 640px)  { .sc-form-panel { padding: 2.5rem; } }
+@media (min-width: 1024px) { .sc-form-panel { padding: 3rem; } }
+
+.sc-form-panel__bg-grid {
+  pointer-events: none;
+  position: absolute; inset: 0;
+  opacity: .05;
+  background-image:
+    linear-gradient(var(--sc-primary) 1px, transparent 1px),
+    linear-gradient(90deg, var(--sc-primary) 1px, transparent 1px);
+  background-size: 32px 32px;
+  -webkit-mask-image: radial-gradient(ellipse at 50% 50%, black 40%, transparent 80%);
+  mask-image: radial-gradient(ellipse at 50% 50%, black 40%, transparent 80%);
+}
+.sc-form-panel__bg-dots {
+  pointer-events: none;
+  position: absolute; inset: 0;
+  opacity: .06;
+  background-image: radial-gradient(var(--sc-primary) 1px, transparent 1px);
+  background-size: 24px 24px;
+  -webkit-mask-image: radial-gradient(ellipse at 70% 30%, black 30%, transparent 75%);
+  mask-image: radial-gradient(ellipse at 70% 30%, black 30%, transparent 75%);
+}
+
+.sc-form-wrap {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 28rem;
+}
+
+/* Mobile logo (hidden on large screens) */
+.sc-mobile-logo {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+@media (min-width: 1024px) { .sc-mobile-logo { display: none; } }
+.sc-mobile-logo__img { width: 4rem; height: 4rem; object-fit: contain; flex-shrink: 0; }
+.sc-mobile-logo__text {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+.sc-mobile-logo__title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--sc-primary-deep);
+}
+.sc-mobile-logo__sub {
+  margin: .15rem 0 0;
+  font-size: .8125rem;
+  color: var(--sc-muted);
+}
+
+/* Login card */
+.sc-card {
+  background: var(--sc-card-bg);
+  border: 1px solid rgba(228,232,240,.70);
+  border-radius: var(--sc-radius-lg);
+  padding: 2rem;
+  box-shadow: var(--sc-shadow-card);
+}
+@media (min-width: 640px) { .sc-card { padding: 2.5rem; } }
+
+.sc-card__header { margin-bottom: 1.75rem; }
+.sc-card__title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--sc-primary-deep);
+  margin: 0;
+}
+.sc-card__sub {
+  margin: .3rem 0 0;
+  font-size: .8125rem;
+  color: var(--sc-muted);
+}
+
+/* ── Restyle Moodle's login form to match SkillCert ─────────────────────── */
+.sc-moodle-form .loginform { margin: 0; }
+
+/* Hide elements we don't need */
+.sc-moodle-form #loginlogo,
+.sc-moodle-form .login-heading,
+.sc-moodle-form .login-divider,
+.sc-moodle-form .login-identityproviders h2,
+.sc-moodle-form .login-instructions h2 { display: none; }
+
+/* Form labels */
+.sc-moodle-form label {
+  display: block;
+  font-size: .8125rem;
+  font-weight: 500;
+  color: var(--sc-text);
+  margin-bottom: .375rem;
+}
+.sc-moodle-form .sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Input fields */
+.sc-moodle-form .form-control,
+.sc-moodle-form input[type="text"],
+.sc-moodle-form input[type="password"] {
+  width: 100%;
+  height: 2.75rem;
+  padding: 0 .75rem;
+  font-size: .9375rem;
+  color: var(--sc-text);
+  background: var(--sc-input-bg);
+  border: 1.5px solid var(--sc-border);
+  border-radius: var(--sc-radius-sm);
+  transition: border-color .2s, box-shadow .2s;
+  box-sizing: border-box;
+  outline: none;
+  box-shadow: none;
+}
+.sc-moodle-form .form-control:focus,
+.sc-moodle-form input[type="text"]:focus,
+.sc-moodle-form input[type="password"]:focus {
+  border-color: var(--sc-primary);
+  box-shadow: 0 0 0 3px rgba(30,58,110,.12);
+  background: #fff;
+}
+.sc-moodle-form .form-control::placeholder,
+.sc-moodle-form input::placeholder {
+  color: #b0b8cc;
+  font-size: .875rem;
+}
+
+/* Field rows */
+.sc-moodle-form .login-form-username,
+.sc-moodle-form .login-form-password { margin-bottom: 1.1rem; }
+.sc-moodle-form .login-form-forgotpassword { margin: 0 !important; }
+
+/* Input icon — sits absolutely inside the field container */
+.sc-moodle-form .sc-field-wrap,
+.sc-moodle-form .input-group {
+    position: relative;
+}
+.sc-moodle-form .sc-field-icon {
+    pointer-events: none;
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 3;
+    display: flex;
+    align-items: center;
+}
+/* Push input text past the icon */
+.sc-moodle-form .sc-field-wrap input,
+.sc-moodle-form .input-group input[type="password"],
+.sc-moodle-form .input-group input[type="text"] {
+    padding-left: 2.5rem !important;
+}
+
+/* Ensure username + password labels always visible (override any sr-only) */
+.sc-moodle-form .login-form-username label,
+.sc-moodle-form .login-form-password > label,
+.sc-moodle-form .login-form-password .sc-pw-label-row label {
+  display: block !important;
+  position: static !important;
+  width: auto !important;
+  height: auto !important;
+  overflow: visible !important;
+  clip: auto !important;
+  -webkit-clip-path: none !important;
+  clip-path: none !important;
+  white-space: normal !important;
+  font-size: .8125rem;
+  font-weight: 500;
+  color: var(--sc-text);
+  margin-bottom: .375rem;
+}
+
+/* Password label row: label left, lost-password link right */
+.sc-pw-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: .375rem;
+}
+.sc-pw-label-row label {
+  margin-bottom: 0 !important;
+}
+.sc-pw-label-row .login-form-forgotpassword {
+  margin: 0 !important;
+  flex-shrink: 0;
+}
+
+/* Forgot / Lost password link */
+.sc-moodle-form .login-form-forgotpassword {
+  margin-bottom: 0;
+  margin-top: .625rem;
+  font-size: .75rem;
+  text-align: right;
+}
+.sc-moodle-form .login-form-forgotpassword a {
+  color: var(--sc-primary);
+  font-size: .75rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color .2s;
+}
+.sc-moodle-form .login-form-forgotpassword a:hover { color: var(--sc-accent); }
+
+/* Remember me checkbox row */
+.sc-moodle-form .login-form-remember {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 0;
+  margin-bottom: 1.1rem;
+}
+.sc-moodle-form .login-form-remember input[type="checkbox"] {
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  flex-shrink: 0;
+  cursor: pointer;
+  accent-color: var(--sc-primary);
+}
+.sc-moodle-form .login-form-remember label {
+  display: inline !important;
+  position: static !important;
+  width: auto !important;
+  height: auto !important;
+  overflow: visible !important;
+  clip: auto !important;
+  white-space: normal !important;
+  font-size: .8125rem;
+  font-weight: 400;
+  color: var(--sc-muted);
+  cursor: pointer;
+  margin: 0;
+}
+
+/* Submit button */
+.sc-moodle-form .login-form-submit { margin-bottom: .5rem; }
+.sc-moodle-form .btn-primary,
+.sc-moodle-form #loginbtn {
+  width: 100%;
+  height: 2.75rem;
+  padding: 0 1.5rem;
+  font-size: .9375rem;
+  font-weight: 600;
+  color: #fff;
+  background-color: #3a6fd8 !important;
+  background: linear-gradient(160deg, #2d5abf 0%, #3a6fd8 60%, #4a82e8 100%) !important;
+  border: none !important;
+  border-radius: var(--sc-radius-sm);
+  cursor: pointer;
+  transition: opacity .2s, box-shadow .2s;
+  box-shadow: var(--sc-shadow-btn);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.sc-moodle-form .btn-primary:hover,
+.sc-moodle-form #loginbtn:hover {
+  opacity: .88;
+  background-color: #3a6fd8 !important;
+  background: linear-gradient(160deg, #2d5abf 0%, #3a6fd8 60%, #4a82e8 100%) !important;
+  box-shadow: 0 10px 40px -15px rgba(45,90,191,.45);
+}
+.sc-moodle-form .btn-primary:active,
+.sc-moodle-form #loginbtn:active {
+  opacity: .78;
+  background-color: #3a6fd8 !important;
+  background: linear-gradient(160deg, #2d5abf 0%, #3a6fd8 60%, #4a82e8 100%) !important;
+}
+
+/* Alert messages */
+.sc-moodle-form .alert-danger {
+  padding: .625rem .875rem;
+  border-radius: var(--sc-radius-sm);
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #b91c1c;
+  font-size: .8125rem;
+  margin-bottom: 1rem;
+}
+.sc-moodle-form .alert-info {
+  padding: .625rem .875rem;
+  border-radius: var(--sc-radius-sm);
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  color: #1d4ed8;
+  font-size: .8125rem;
+  margin-bottom: 1rem;
+}
+
+/* Hide guest login and cookie notice */
+.sc-moodle-form .login-divider,
+.sc-moodle-form .login-guest,
+.sc-moodle-form .potentialidp,
+.sc-moodle-form #guestlogin,
+.sc-moodle-form [data-region="guest-login-form"],
+.sc-moodle-form button[data-modal-title-str*="cookiesenabled"],
+.sc-moodle-form button[data-modal-title-str*="cookie"],
+.sc-moodle-form button[data-modal-title-str*="cookies"],
+.sc-moodle-form [data-action*="cookie"],
+.sc-moodle-form [data-action*="cookies"],
+.sc-moodle-form [href*="cookie"],
+.sc-moodle-form [href*="cookies"],
+.sc-moodle-form .d-flex:has(button[data-modal-title-str*="cookiesenabled"]),
+.sc-moodle-form .d-flex:has(button[data-modal-title-str*="cookie"]),
+body.pagelayout-login .cookienotice,
+body.pagelayout-login #cookienotice,
+body.pagelayout-login .alert-cookie,
+body.pagelayout-login .cookie-notice,
+body.pagelayout-login #cookie-notice,
+body.pagelayout-login [data-region="cookie-notice"],
+body.pagelayout-login .userconsent-policy-notice {
+  display: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  height: 0 !important;
+}
+
+/* Remember my password — radio button row */
+.sc-moodle-form .login-form-remember,
+.sc-moodle-form .sc-remember-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 0;
+    margin-bottom: 1.1rem;
+}
+.sc-moodle-form .login-form-remember input[type="radio"],
+.sc-moodle-form .login-form-remember input[type="checkbox"],
+.sc-moodle-form .sc-remember-row input[type="radio"] {
+    width: 15px;
+    height: 15px;
+    margin: 0;
+    flex-shrink: 0;
+    cursor: pointer;
+    accent-color: var(--sc-primary);
+}
+.sc-moodle-form .login-form-remember input[type="checkbox"] {
+    appearance: none;
+    border: 1.5px solid var(--sc-primary);
+    border-radius: 50%;
+    background: #fff;
+}
+.sc-moodle-form .login-form-remember input[type="checkbox"]:checked {
+    box-shadow: inset 0 0 0 3px #fff;
+    background: var(--sc-primary);
+}
+.sc-moodle-form .login-form-remember label,
+.sc-moodle-form .sc-remember-row label {
+    display: inline !important;
+    position: static !important;
+    width: auto !important;
+    height: auto !important;
+    overflow: visible !important;
+    clip: auto !important;
+    white-space: normal !important;
+    font-size: 0.8125rem;
+    font-weight: 400;
+    color: var(--sc-muted);
+    cursor: pointer;
+    margin: 0;
+}
+
+/* Cookie / secondary buttons */
+.sc-moodle-form .btn-secondary {
+  font-size: .8125rem;
+  font-weight: 500;
+  color: var(--sc-muted);
+  background: transparent;
+  border: 1px solid var(--sc-border);
+  border-radius: var(--sc-radius-sm);
+  padding: .4rem .875rem;
+  cursor: pointer;
+  transition: border-color .2s, color .2s;
+}
+.sc-moodle-form .btn-secondary:hover {
+  border-color: var(--sc-primary);
+  color: var(--sc-primary);
+}
+
+/* Signup link */
+.sc-moodle-form .login-signup {
+  margin-top: .875rem;
+  text-align: center;
+}
+.sc-moodle-form .login-signup .btn-secondary {
+  width: 100%;
+  display: block;
+}
+
+/* Instructions block */
+.sc-moodle-form .login-instructions {
+  font-size: .8125rem;
+  color: var(--sc-muted);
+  line-height: 1.55;
+  margin-bottom: .5rem;
+}
+
+/* Language menu & footer row */
+.sc-moodle-form .d-flex {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin-top: .875rem;
+}
+.sc-moodle-form .divider.border-start {
+  border-left: 1px solid var(--sc-border) !important;
+  height: 1.25rem;
+}
+
+/* Password toggle (Moodle's built-in) */
+.sc-moodle-form .input-group { position: relative; }
+.sc-moodle-form .input-group .form-control { padding-right: 2.75rem; }
+.sc-moodle-form .input-group input[type="password"],
+.sc-moodle-form .input-group input[type="text"] { 
+  padding-right: 2.75rem !important;
+}
+
+/* Password wrapper group */
+.sc-moodle-form .sc-password-wrapper {
+  position: relative;
+  display: block;
+  width: 100%;
+}
+.sc-moodle-form .sc-password-wrapper input[type="password"] {
+  padding-right: 2.75rem;
+  width: 100%;
+  background-repeat: no-repeat;
+  background-position: 12px center;
+  background-size: 16px 16px;
+  padding-left: 2.5rem;
+}
+
+/* Hide Moodle's native password toggle (we use our own) */
+.sc-moodle-form .input-group-append,
+.sc-moodle-form .toggle-sensitive-btn {
+  display: none !important;
+}
+
+/* Our custom eye toggle button — mirrors the reference: right-3 top-1/2 -translate-y-1/2 */
+.sc-moodle-form .sc-eye-toggle-btn {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 0;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: var(--sc-muted);
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  transition: color 0.2s ease;
+}
+.sc-moodle-form .sc-eye-toggle-btn:hover { color: var(--sc-primary); }
+.sc-moodle-form .sc-eye-toggle-btn svg  { pointer-events: none; display: block; }
+
+/* Legal text */
+.sc-legal {
+  margin-top: 1.5rem;
+  text-align: center;
+  font-size: .75rem;
+  color: var(--sc-muted);
+}
+.sc-legal a {
+  color: var(--sc-primary);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color .2s;
+}
+.sc-legal a:hover { color: var(--sc-accent); }
+
+/* ── Footer ──────────────────────────────────────────────────────────────── */
+.sc-footer {
+  background: var(--sc-card-bg);
+  border-top: 1px solid var(--sc-border);
+  padding: 1.25rem 1.5rem;
+  text-align: center;
+}
+.sc-footer p {
+  margin: 0;
+  font-size: .75rem;
+  color: var(--sc-muted);
+}
+.sc-footer__sep {
+  margin: 0 .5rem;
+  color: var(--sc-border);
+}
+.sc-footer__brand {
+  font-weight: 500;
+  color: rgba(26,37,64,.70);
+}
+
+/* ── Hide default Boost chrome on login page ONLY ───────────────────────── */
+body.pagelayout-login #page-header,
+body.pagelayout-login #nav-drawer,
+body.pagelayout-login .navbar,
+body.pagelayout-login footer#page-footer { display: none !important; }
+
+/* ── Force body + page layout to work despite Bootstrap resets ───────────── */
+body.pagelayout-login {
+  margin: 0 !important;
+  padding: 0 !important;
+  background: var(--sc-bg) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  min-height: 100vh !important;
+}
+
+/* Ensure sc-page fills the viewport as a flex row */
+body.pagelayout-login .sc-page {
+  display: flex !important;
+  flex-direction: row !important;
+  flex: 1 !important;
+  min-height: 100vh !important;
+  width: 100% !important;
+  max-width: none !important;
+}
+
+/* Force the brand panel to show on large screens */
+@media (min-width: 1024px) {
+  body.pagelayout-login .sc-brand {
+    display: flex !important;
+    width: 50% !important;
+    flex-direction: column !important;
+    justify-content: flex-start !important;
+    align-items: center !important;
+    gap: 1.25rem !important;
+    min-height: 100vh !important;
+    overflow: hidden !important;
+    overflow-x: hidden !important;
+    overflow-y: hidden !important;
+    -ms-overflow-style: none !important;
+    scrollbar-width: none !important;
+    background: var(--sc-gradient-brand) !important;
+  }
+}
+
+body.pagelayout-login .sc-brand::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+/* Center the content column, but keep content itself left aligned. */
+body.pagelayout-login .sc-brand__logo-wrap {
+  display: flex !important;
+  width: 100% !important;
+  max-width: 32rem !important;
+  justify-content: flex-start !important;
+}
+body.pagelayout-login .sc-brand__body,
+body.pagelayout-login .sc-brand__tagline {
+  width: 100% !important;
+  max-width: 32rem !important;
+  text-align: left !important;
+}
+
+body.pagelayout-login .sc-brand__tagline {
+  display: block !important;
+  flex: 0 0 auto !important;
+  margin: auto 0 0 !important;
+  color: rgba(255,255,255,.92) !important;
+  font-size: .875rem !important;
+  font-weight: 700 !important;
+  line-height: 1.4 !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+@media (min-width: 1024px) and (max-height: 760px) {
+  body.pagelayout-login .sc-brand {
+    gap: .85rem !important;
+    padding-top: 2rem !important;
+    padding-bottom: 2rem !important;
+  }
+
+  body.pagelayout-login .sc-brand__logo-img {
+    width: 4rem !important;
+    height: 4rem !important;
+  }
+
+  body.pagelayout-login .sc-highlights {
+    margin-top: 1.25rem !important;
+  }
+
+  body.pagelayout-login .sc-copilot {
+    margin-top: 1rem !important;
+    padding: 1rem 1.25rem !important;
+  }
+
+  body.pagelayout-login .sc-brand__tagline {
+    margin-top: .85rem !important;
+  }
+}
+body.pagelayout-login .sc-copilot__content {
+  width: 100% !important;
+  height: auto !important;
+}
+
+body.pagelayout-login .sc-copilot {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  align-self: stretch !important;
+}
+
+body.pagelayout-login .sc-copilot__inner {
+  height: auto !important;
+  min-height: 0 !important;
+}
+
+@media (min-width: 1024px) {
+  body.pagelayout-login .sc-copilot {
+    margin-top: 1.25rem !important;
+    padding: 1.35rem 1.55rem 1.5rem !important;
+  }
+
+  body.pagelayout-login .sc-copilot__form {
+    margin-top: .85rem !important;
+  }
+}
+
+/* Right panel fills remaining space */
+body.pagelayout-login .sc-form-panel {
+  flex: 1 !important;
+  min-height: 100vh !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+}
+
+/* Footer always visible */
+body.pagelayout-login .sc-footer {
+  display: block !important;
+  flex-shrink: 0 !important;
+}

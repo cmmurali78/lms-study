@@ -1,0 +1,403 @@
+{{!
+    @template theme_skillcert/login
+    SkillCert split-panel login page.
+}}
+{{> theme_boost/head }}
+
+<body {{{ bodyattributes }}}>
+{{> core/local/toast/wrapper}}
+{{{ output.standard_top_of_body_html }}}
+
+<div id="sc-page" class="sc-page">
+
+    <!-- ── Left panel: Branding ──────────────────────────────── -->
+    <section class="sc-brand" aria-hidden="true">
+
+        <!-- Grid texture -->
+        <div class="sc-brand__grid"></div>
+
+        <!-- Ambient glows -->
+        <div class="sc-brand__glow sc-brand__glow--left"></div>
+        <div class="sc-brand__glow sc-brand__glow--right"></div>
+
+        <!-- Logo -->
+        <div class="sc-brand__logo-wrap">
+            <div class="sc-brand__logo-box">
+                {{#tenantlogourl}}
+                <img src="{{{tenantlogourl}}}" alt="{{tenantname}}" class="sc-brand__logo-img" />
+                {{/tenantlogourl}}
+                {{^tenantlogourl}}
+                {{#logourl}}
+                <img src="{{{logourl}}}" alt="SkillCert Global" class="sc-brand__logo-img" />
+                {{/logourl}}
+                {{^logourl}}
+                <img src="{{wwwroot}}/theme/skillcert/pix/skillcert-logo.jpg"
+                     alt="SkillCert Global" class="sc-brand__logo-img" />
+                {{/logourl}}
+                {{/tenantlogourl}}
+            </div>
+        </div>
+
+        <!-- Headline -->
+        <div class="sc-brand__body">
+            <h1 class="sc-brand__title">{{#tenantname}}Welcome to {{{tenantname}}}{{/tenantname}}{{^tenantname}}Welcome to SkillCert LMS{{/tenantname}}</h1>
+            <p class="sc-brand__subtitle">Access your programs and build industry-ready skills.</p>
+
+            <!-- Feature highlights -->
+            <ul class="sc-highlights">
+                <li class="sc-highlight">
+                    <span class="sc-highlight__icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                             fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect width="20" height="14" x="2" y="7" rx="2" ry="2"/>
+                            <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+                        </svg>
+                    </span>
+                    <div>
+                        <p class="sc-highlight__title">Industry-aligned programs</p>
+                        <p class="sc-highlight__desc">Curricula designed with global employers.</p>
+                    </div>
+                </li>
+                <li class="sc-highlight">
+                    <span class="sc-highlight__icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                             fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/>
+                        </svg>
+                    </span>
+                    <div>
+                        <p class="sc-highlight__title">Practice-led learning</p>
+                        <p class="sc-highlight__desc">Build through real projects, not just theory.</p>
+                    </div>
+                </li>
+                <li class="sc-highlight">
+                    <span class="sc-highlight__icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                             fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="8" r="6"/>
+                            <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/>
+                        </svg>
+                    </span>
+                    <div>
+                        <p class="sc-highlight__title">Certification-driven outcomes</p>
+                        <p class="sc-highlight__desc">Recognized credentials that open doors.</p>
+                    </div>
+                </li>
+            </ul>
+
+            <!-- Copilot card -->
+            <div class="sc-copilot">
+                <div class="sc-copilot__glow"></div>
+                <div class="sc-copilot__inner">
+                    <span class="sc-copilot__icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                             fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 8V4H8"/>
+                            <rect width="16" height="12" x="4" y="8" rx="2"/>
+                            <path d="M2 14h2M20 14h2M15 13v2M9 13v2"/>
+                        </svg>
+                    </span>
+                    <div class="sc-copilot__content">
+                        <div class="sc-copilot__header">
+                            <h3 class="sc-copilot__name">SkillCert Copilot</h3>
+                            <span class="sc-copilot__badge">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24"
+                                     fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/>
+                                </svg>
+                                AI
+                            </span>
+                        </div>
+                        <p class="sc-copilot__desc">
+                            Your AI-powered learning assistant for guidance, practice, and concept clarity.
+                        </p>
+                        <form class="sc-copilot__form" action="{{wwwroot}}/course/search.php" method="get">
+                            <span>Ask Copilot…</span>
+                            <label class="sr-only" for="sc-copilot-query">Ask SkillCert Copilot</label>
+                            <input id="sc-copilot-query" class="sc-copilot__input" type="search" name="search" placeholder="Ask Copilot..." autocomplete="off">
+                            <button class="sc-copilot__send" type="submit" aria-label="Search">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24"
+                                 fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                >
+                                <path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/>
+                            </svg>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <p class="sc-brand__tagline">Trusted by learners and enterprises worldwide.</p>
+    </section>
+
+    <!-- ── Right panel: Login form ───────────────────────────── -->
+    <section class="sc-form-panel">
+        <div class="sc-form-panel__bg-grid"></div>
+        <div class="sc-form-panel__bg-dots"></div>
+
+        <div class="sc-form-wrap">
+
+            <!-- Mobile logo -->
+            <div class="sc-mobile-logo">
+                {{#tenantlogourl}}
+                <img src="{{{tenantlogourl}}}" alt="{{tenantname}}" class="sc-mobile-logo__img" />
+                {{/tenantlogourl}}
+                {{^tenantlogourl}}
+                {{#logourl}}
+                <img src="{{{logourl}}}" alt="SkillCert Global" class="sc-mobile-logo__img" />
+                {{/logourl}}
+                {{^logourl}}
+                <img src="{{wwwroot}}/theme/skillcert/pix/skillcert-logo.jpg"
+                     alt="SkillCert Global" class="sc-mobile-logo__img" />
+                {{/logourl}}
+                {{/tenantlogourl}}
+                <div class="sc-mobile-logo__text">
+                    <h1 class="sc-mobile-logo__title">{{#tenantname}}Welcome to {{{tenantname}}}{{/tenantname}}{{^tenantname}}Welcome to SkillCert LMS{{/tenantname}}</h1>
+                    <p class="sc-mobile-logo__sub">Access your programs and build industry-ready skills.</p>
+                </div>
+            </div>
+
+            <div class="sc-card">
+                <div class="sc-card__header">
+                    <h2 class="sc-card__title">Sign In</h2>
+                    <p class="sc-card__sub">Enter your credentials to continue.</p>
+                </div>
+
+                <!-- Moodle login form injected here -->
+                <div class="sc-moodle-form">
+                    {{{ output.main_content }}}
+                </div>
+            </div>
+
+            <p class="sc-legal">
+                By signing in, you agree to our
+                <a href="#">Terms</a> and <a href="#">Privacy Policy</a>.
+            </p>
+
+            <p class="sc-panel-tagline">Trusted by learners and enterprises worldwide.</p>
+        </div>
+    </section>
+
+</div>
+
+<!-- Footer -->
+<footer class="sc-footer">
+    <p>
+        © 2026 CADD Centre Software Systems Private Limited
+        <span class="sc-footer__sep">|</span>
+        <span class="sc-footer__brand">SkillCert Global Learning Division</span>
+    </p>
+</footer>
+
+<script>
+(function () {
+    var LBL_STYLE = 'display:block!important;position:static!important;width:auto!important;height:auto!important;overflow:visible!important;clip:auto!important;clip-path:none!important;white-space:normal!important;font-size:13px;font-weight:500;color:#1a2540;margin:0;';
+
+    /* SVG data-URLs — background-image on the input guarantees perfect vertical centre */
+    var MAIL_BG = "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236b7a99' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='20' height='16' x='2' y='4' rx='2'/%3E%3Cpath d='m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7'/%3E%3C/svg%3E\")";
+    var LOCK_BG = "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236b7a99' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='18' height='11' x='3' y='11' rx='2' ry='2'/%3E%3Cpath d='M7 11V7a5 5 0 0 1 10 0v4'/%3E%3C/svg%3E\")";
+
+    function applyIconToInput(inputEl, bgUrl) {
+        if (!inputEl) return;
+        inputEl.style.backgroundImage    = bgUrl;
+        inputEl.style.backgroundRepeat   = 'no-repeat';
+        inputEl.style.backgroundPosition = '12px center';
+        inputEl.style.backgroundSize     = '16px 16px';
+        inputEl.style.setProperty('padding-left', '2.5rem', 'important');
+    }
+
+    function removeGuestAndCookieControls() {
+        ['.login-divider', '.login-guest', '#guestlogin', '[data-region="guest-login-form"]',
+         '.cookienotice', '#cookienotice', '.alert-cookie', '.cookie-notice',
+         '#cookie-notice', '[data-region="cookie-notice"]', '.userconsent-policy-notice'].forEach(function (sel) {
+            document.querySelectorAll(sel).forEach(function (el) { el.remove(); });
+        });
+
+        document.querySelectorAll('button, a, input[type="button"], input[type="submit"]').forEach(function (el) {
+            var text = ((el.textContent || el.value || '') + '').toLowerCase();
+            var title = ((el.getAttribute('data-modal-title-str') || el.getAttribute('title') || '') + '').toLowerCase();
+            if (text.indexOf('guest') !== -1 || text.indexOf('cookie') !== -1 || title.indexOf('cookie') !== -1) {
+                (el.closest('form, .login-guest, .d-flex, .row, .mt-3, .mt-2') || el).remove();
+            }
+        });
+    }
+
+    function scLoginInit() {
+        removeGuestAndCookieControls();
+
+        /* ── 1. Username: label + Mail icon inside input ── */
+        var userLbl   = document.querySelector('label[for="username"]');
+        var userInput = document.querySelector('#username');
+        if (userLbl) { userLbl.textContent = 'Email or Username'; userLbl.style.cssText = LBL_STYLE + 'margin-bottom:6px;'; }
+        if (userInput) {
+            userInput.placeholder = 'you@company.com';
+            /* Wrap only the input in a relative div so icon aligns to input, not to the whole field block */
+            if (!userInput.parentNode.classList.contains('sc-field-wrap')) {
+                var uw = document.createElement('div');
+                uw.className = 'sc-field-wrap';
+                uw.style.cssText = 'position:relative;margin-top:6px;';
+                userInput.parentNode.insertBefore(uw, userInput);
+                uw.appendChild(userInput);
+            }
+            applyIconToInput(userInput, MAIL_BG);
+        }
+
+        /* ── 2. Password label + "Forgot Password?" on ONE line ── */
+        var pwLbl     = document.querySelector('label[for="password"]');
+        var forgotDiv = document.querySelector('.login-form-forgotpassword');
+        var forgotA   = forgotDiv ? forgotDiv.querySelector('a') : null;
+        if (forgotA) forgotA.textContent = 'Forgot Password?';
+
+        if (pwLbl && forgotDiv && !document.querySelector('.sc-pw-label-row')) {
+            /* Build the flex row */
+            var row = document.createElement('div');
+            row.className = 'sc-pw-label-row';
+            row.style.cssText = 'display:flex!important;align-items:center;justify-content:space-between;margin-bottom:6px;';
+            pwLbl.style.cssText = LBL_STYLE;
+            forgotDiv.style.cssText = 'margin:0!important;padding:0;flex-shrink:0;';
+            if (forgotA) forgotA.style.cssText = 'font-size:12px;font-weight:500;color:#1e3a6e;text-decoration:none;';
+            /* Insert row before whatever currently precedes the password input */
+            var pwContainer = pwLbl.parentNode;
+            pwContainer.insertBefore(row, pwLbl);
+            row.appendChild(pwLbl);
+            row.appendChild(forgotDiv);
+        }
+
+        /* ── 3. Password: Lock icon ── */
+        var pwInput = document.querySelector('#password');
+        if (pwInput) {
+            pwInput.placeholder = '••••••••';
+            applyIconToInput(pwInput, LOCK_BG);
+        }
+
+        /* ── 4. Remember my password — radio button, single line ── */
+        var remChk    = document.querySelector('#rememberusername');
+        var remLbl    = document.querySelector('label[for="rememberusername"]');
+        var submitDiv = document.querySelector('.login-form-submit');
+        if (remChk) {
+            remChk.type = 'radio';
+            remChk.style.cssText = 'width:15px;height:15px;margin:0;cursor:pointer;flex-shrink:0;accent-color:#1e3a6e;';
+            var remWrap = remChk.closest('.login-form-remember') || remChk.parentNode;
+            remWrap.style.cssText = 'display:flex!important;align-items:center!important;gap:8px;margin-bottom:1.1rem;';
+            if (remLbl) {
+                remLbl.textContent = 'Remember my password';
+                remLbl.style.cssText = 'display:inline!important;position:static!important;width:auto!important;height:auto!important;overflow:visible!important;clip:auto!important;font-size:13px;font-weight:400;color:#6b7a99;cursor:pointer;margin:0;white-space:nowrap;';
+            }
+        } else if (submitDiv) {
+            var remRow = document.createElement('div');
+            remRow.style.cssText = 'display:flex;align-items:center;gap:8px;margin-bottom:1.1rem;';
+            remRow.innerHTML =
+                '<input type="radio" id="rememberusername" name="rememberusername" value="1" style="width:15px;height:15px;margin:0;cursor:pointer;flex-shrink:0;accent-color:#1e3a6e;">' +
+                '<label for="rememberusername" style="display:inline!important;font-size:13px;font-weight:400;color:#6b7a99;cursor:pointer;margin:0;white-space:nowrap;">Remember my password</label>';
+            submitDiv.parentNode.insertBefore(remRow, submitDiv);
+        }
+
+        /* ── 5. Fix login button text "Log in" → "Login" ── */
+        var loginBtn = document.querySelector('#loginbtn');
+        if (loginBtn) loginBtn.value = loginBtn.value === 'Log in' ? 'Login' : loginBtn.value;
+        var loginBtnEl = document.querySelector('button#loginbtn, input#loginbtn, .login-form-submit button[type="submit"]');
+        if (loginBtnEl) {
+            if (loginBtnEl.tagName === 'INPUT') {
+                loginBtnEl.value = 'Login';
+            } else {
+                loginBtnEl.textContent = 'Login';
+            }
+        }
+
+        /* ── 6. Remove cookies notice + guest login ── */
+        document.querySelectorAll('[data-modal-title-str*="cookiesenabled"]').forEach(function (btn) {
+            (btn.closest('.d-flex') || btn.parentNode).remove();
+        });
+        ['.login-divider', '.login-guest', '#guestlogin', '[data-region="guest-login-form"]',
+         '.cookienotice', '#cookienotice', '.alert-cookie', '.cookie-notice',
+         '#cookie-notice', '[data-region="cookie-notice"]', '.userconsent-policy-notice'].forEach(function (sel) {
+            document.querySelectorAll(sel).forEach(function (el) { el.remove(); });
+        });
+    }
+
+    /* Eye toggle — runs after AMD so Moodle's .input-group wrapper exists.
+       Positioning is forced via setProperty('important') so Bootstrap's
+       flex-wrap on .input-group cannot push the button below the input.    */
+    function installEyeToggle() {
+        if (document.querySelector('.sc-eye-toggle-btn')) return;
+        var inp = document.querySelector('#password');
+        if (!inp) return;
+
+        /* Always wrap the input in our own thin relative div so the button
+           is anchored to exactly the input's bounding box, not a larger flex
+           container. Re-parent safely whether AMD has wrapped it or not.    */
+        var pwWrap = document.createElement('div');
+        pwWrap.style.cssText = 'display:block;width:100%;';
+        pwWrap.style.setProperty('position', 'relative', 'important');
+        inp.parentNode.insertBefore(pwWrap, inp);
+        pwWrap.appendChild(inp);
+
+        inp.style.setProperty('padding-right', '2.5rem', 'important');
+
+        var eyeBtn = document.createElement('button');
+        eyeBtn.type = 'button';
+        eyeBtn.className = 'sc-eye-toggle-btn';
+        eyeBtn.setAttribute('aria-label', 'Show password');
+
+        /* Base non-positioning styles via cssText */
+        eyeBtn.style.cssText = 'padding:0;background:transparent;border:none;cursor:pointer;' +
+            'color:#6b7a99;z-index:50;display:flex;align-items:center;justify-content:center;' +
+            'line-height:1;transition:color 0.2s ease;';
+        /* Force positioning with !important so no Bootstrap/Moodle rule can override */
+        eyeBtn.style.setProperty('position', 'absolute', 'important');
+        eyeBtn.style.setProperty('right',     '12px',              'important');
+        eyeBtn.style.setProperty('top',       '50%',               'important');
+        eyeBtn.style.setProperty('transform', 'translateY(-50%)',  'important');
+
+        /* 16×16 px — matches lucide h-4 w-4 from the reference design */
+        eyeBtn.innerHTML =
+            '<svg class="sc-eye-open" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="pointer-events:none;display:block">' +
+                '<path d="M2 12s4-8 10-8 10 8 10 8-4 8-10 8-10-8-10-8z"/>' +
+                '<circle cx="12" cy="12" r="3"/>' +
+            '</svg>' +
+            '<svg class="sc-eye-slash" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="pointer-events:none;display:none">' +
+                '<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-6 0-10-8-10-8a18.45 18.45 0 0 1 5.06-5.94"/>' +
+                '<path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c6 0 10 8 10 8a18.5 18.5 0 0 1-2.16 3.19"/>' +
+                '<line x1="1" y1="1" x2="23" y2="23"/>' +
+            '</svg>';
+        pwWrap.appendChild(eyeBtn);
+
+        eyeBtn.addEventListener('click', function (e) {
+            e.preventDefault();
+            var input = document.querySelector('#password');
+            if (!input) return;
+            var isHidden = (input.type === 'password');
+            input.type = isHidden ? 'text' : 'password';
+            eyeBtn.querySelector('.sc-eye-open').style.display  = isHidden ? 'none' : 'block';
+            eyeBtn.querySelector('.sc-eye-slash').style.display = isHidden ? 'block' : 'none';
+            eyeBtn.setAttribute('aria-label', isHidden ? 'Hide password' : 'Show password');
+            eyeBtn.style.color = isHidden ? '#1e3a6e' : '#6b7a99';
+        });
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', scLoginInit);
+    } else {
+        scLoginInit();
+    }
+    window.setTimeout(scLoginInit, 300);
+    window.setTimeout(scLoginInit, 1000);
+    /* 600 ms gives AMD time to run; 1800 ms is a safety net */
+    window.setTimeout(installEyeToggle, 600);
+    window.setTimeout(installEyeToggle, 1800);
+})();
+</script>
+{{{ output.standard_end_of_body_html }}}
+
+{{#js}}
+M.util.js_pending('theme_boost/loader');
+require(['theme_boost/loader'], function() {
+  M.util.js_complete('theme_boost/loader');
+});
+{{/js}}
+
+</body>
+</html>
+
+

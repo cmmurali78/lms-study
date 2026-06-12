@@ -1,0 +1,79 @@
+{{!
+    @template theme_skillcert/page
+    Reusable SkillCert page shell with shared sidebar and header.
+}}
+{{> theme_boost/head }}
+<link rel="stylesheet" href="{{wwwroot}}/theme/skillcert/style/skillcert-dashboard.css?v={{themeversion}}">
+
+<body {{{ bodyattributes }}}>
+{{> core/local/toast/wrapper}}
+{{{ output.standard_top_of_body_html }}}
+
+<div id="page-wrapper" class="sc-dashboard-shell">
+    <button class="sc-sidebar-toggle" type="button" onclick="scToggleSidebar()" aria-label="Toggle sidebar">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/><path d="m14 9 3 3-3 3"/></svg>
+    </button>
+    {{> theme_skillcert/sidebar }}
+
+    <div id="page" class="sc-dashboard-main">
+        {{> theme_skillcert/header }}
+
+        <main id="page-content" class="sc-dashboard-content sc-dashboard-content--moodle">
+            {{#editswitch}}
+            <div class="sc-editmode-bar d-print-none">
+                {{{ editswitch }}}
+            </div>
+            {{/editswitch}}
+            <div class="sc-moodle-page-header">
+                {{{ fullheader }}}
+                {{#showpageheadingfallback}}
+                    <div class="page-context-header">
+                        <div class="page-header-headings">
+                            {{{ pageheading }}}
+                        </div>
+                    </div>
+                {{/showpageheadingfallback}}
+            </div>
+            {{#secondarymoremenu}}
+                <div class="secondary-navigation d-print-none sc-moodle-secondary-nav">
+                    {{> core/moremenu}}
+                </div>
+            {{/secondarymoremenu}}
+            {{{ output.course_content_header }}}
+            {{#headercontent}}
+                {{> core/activity_header }}
+            {{/headercontent}}
+            {{#overflow}}
+                <div class="container-fluid tertiary-navigation">
+                    <div class="navitem">
+                        {{> core/url_select}}
+                    </div>
+                </div>
+            {{/overflow}}
+            {{{ output.main_content }}}
+            {{{ output.activity_navigation }}}
+            {{{ output.course_content_footer }}}
+        </main>
+    </div>
+
+    {{{ output.standard_after_main_region_html }}}
+</div>
+
+{{{ output.standard_end_of_body_html }}}
+
+<script>
+function scToggleSidebar() {
+    var shell = document.querySelector('.sc-dashboard-shell');
+    var sidebar = document.getElementById('sc-sidebar');
+    shell.classList.toggle('is-collapsed');
+    sidebar.classList.toggle('is-collapsed');
+}
+</script>
+</body>
+</html>
+{{#js}}
+M.util.js_pending('theme_boost/loader');
+require(['theme_boost/loader'], function() {
+  M.util.js_complete('theme_boost/loader');
+});
+{{/js}}

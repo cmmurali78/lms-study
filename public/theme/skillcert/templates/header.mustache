@@ -1,0 +1,79 @@
+        <header class="sc-dashboard-topbar">
+            <form class="sc-dashboard-search" action="{{wwwroot}}/course/search.php" method="get">
+                <span class="sc-search-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                </span>
+                <input type="search" name="search" placeholder="Search courses, projects, content...">
+            </form>
+
+            <div class="sc-dashboard-user">
+                <a class="sc-quick-add" href="{{wwwroot}}/my/courses.php">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+                    Quick add
+                </a>
+                <a class="sc-icon-btn" href="{{wwwroot}}/message/index.php" aria-label="Messages" title="Messages">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                </a>
+                <a class="sc-icon-btn sc-icon-btn--notif" href="{{wwwroot}}/message/output/popup/notifications.php" aria-label="Notifications" title="Notifications">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+                    <span class="sc-notif-badge">3</span>
+                </a>
+                <div class="sc-user-menu">
+                    <button class="sc-user-pill" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="sc-user-dropdown">
+                        <span class="sc-user-avatar">{{userinitials}}</span>
+                        <span>
+                            <strong>{{firstname}}</strong>
+                            <small>Learner</small>
+                        </span>
+                        <span class="sc-user-caret" aria-hidden="true">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                        </span>
+                    </button>
+                    <div id="sc-user-dropdown" class="sc-user-dropdown" role="menu">
+                        <a href="{{profile_url}}" role="menuitem">Profile</a>
+                        <a href="{{grades_url}}" role="menuitem">Grades</a>
+                        <a href="{{calendar_url}}" role="menuitem">Calendar</a>
+                        <a href="{{files_url}}" role="menuitem">Private files</a>
+                        <a href="{{reports_url}}" role="menuitem">Reports</a>
+                        <span class="sc-user-menu-divider" aria-hidden="true"></span>
+                        <a href="{{preferences_url}}" role="menuitem">Preferences</a>
+                        <a href="{{switchrole_url}}" role="menuitem">Switch role to...</a>
+                        <span class="sc-user-menu-divider" aria-hidden="true"></span>
+                        <a href="{{logout_url}}" role="menuitem">Log out</a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        {{#js}}
+        require(['jquery'], function($) {
+            var $menu = $('.sc-user-menu');
+            var $button = $menu.find('.sc-user-pill');
+            var $dropdown = $menu.find('.sc-user-dropdown');
+
+            $button.on('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+
+                var isOpen = $dropdown.hasClass('is-open');
+                $dropdown.toggleClass('is-open', !isOpen);
+                $button.attr('aria-expanded', !isOpen ? 'true' : 'false');
+            });
+
+            $(document).on('click', function() {
+                $dropdown.removeClass('is-open');
+                $button.attr('aria-expanded', 'false');
+            });
+
+            $(document).on('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    $dropdown.removeClass('is-open');
+                    $button.attr('aria-expanded', 'false').trigger('focus');
+                }
+            });
+
+            $dropdown.on('click', function(e) {
+                e.stopPropagation();
+            });
+        });
+        {{/js}}
